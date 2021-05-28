@@ -22,13 +22,16 @@
   {% for dta in data %}
   <li class = "card com m-2 p-3 card-body" style="width: 30rem;">
 
-    <p>Post Title: {{dta.Title}} </p>
+    <p><b>Post Title: {{dta.title}} </b></p>
 
     <p>Posted on: {{dta.created}} </p>
+    <div style="max-height:1200px; max-width:800px; overflow: hidden">
+      <img src="{{STATIC_URL }}/{{dta.image}}" alt="{{dta.title}}"> </div>
 
-    <br><p>{{dta.description|linebreaks}}</p>
+    <br><p>{{dta.content|linebreaks}}</p>
 
   </li>
+  </ul>
   {% endfor %}
   <hr>
   

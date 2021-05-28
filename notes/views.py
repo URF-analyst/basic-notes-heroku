@@ -6,8 +6,7 @@ def info(request):
     
     data = Notes.objects.all()
     context = {
-        'data':data,
-
+        'dta':data,
     }
     
     return render(request, 'info.html', context)

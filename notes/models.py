@@ -1,3 +1,41 @@
 from django.db import models
+from django.utils import timezone
+from django.core.exceptions import ValidationError
+from django.contrib.auth.models import User
 
 # Create your models here.
+def validate_image(image):
+    
+    file_size = image.file.size
+    limit_kb = 2500
+    if file_size > limit_kb * 1024:
+        raise ValidationError("Max size of file is %s KB" % limit_kb)
+
+class Notes(models.Model):
+    STATUS_CHOICES = (('draft', 'Draft'),('published', 'Published'),)
+    title = models.CharField(max_length=63,unique_for_date='created')
+    slug = models.SlugField(max_length=250,null=True,unique_for_date='created')
+    image = models.ImageField(upload_to="static/images/",  validators=[validate_image],
+                                blank = True,null=True,default= 'static/default.png') 
+                                # mysite/media/default.png'
+    
+    content = models.TextField(max_length=10000,null=True,) # roughly 1500-2000 words
+
+    author = models.ForeignKey(User,
+                              on_delete=models.CASCADE,
+                              related_name='articles')
+
+    created = models.DateTimeField(auto_now_add=True, null=True, blank=True)
+    updated = models.DateTimeField(auto_now=True)
+    status = models.CharField(max_length=10,
+                              choices=STATUS_CHOICES,
+                              default='draft')
+    ratings = models.ManyToManyField(User, related_name='blogpost_ratings',blank=True)
+
+    def number_of_likes(self):
+        return self.likes.count()
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        ordering = ('-publish',)

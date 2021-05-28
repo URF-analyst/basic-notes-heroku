@@ -1,5 +1,4 @@
 from django.db import models
-from django.utils import timezone
 from django.core.exceptions import ValidationError
 from django.contrib.auth.models import User
 
@@ -36,6 +35,3 @@ class Notes(models.Model):
         return self.likes.count()
     def __str__(self):
         return self.title
-
-    class Meta:
-        ordering = ('-publish',)

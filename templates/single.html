@@ -31,9 +31,10 @@
 {%endfor %}
 
 <H3> Comment Here</H3>
+{% load crispy_forms_tags %}
 <form method="post">
     {%csrf_token %}
-    {{form.as_p}}
+    {{form|crispy}}
     
     <input type ="submit" class="btn btn-success m-1" value="Comment">
     <hr> <br>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}
+<script>
+	var today = new Date();
+	var date = today.getDate()+'-'+(today.getMonth()+1)+'-'+today.getFullYear()+ '  '+
+			  today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+	document.write("Date Today : ")
+	document.write (date)
+  </script>
+{% endblock title%}
+
+{% block content %}
+
+	
+<ul>
+    <h1>{{ data.title }}</h1>
+    <p class="date">
+        Published on {{ data.updated }} by {{ data.author }}
+      </p>
+    <br>
+    <img style="width: 640px; height: 900px;object-fit: contain;"
+    src="{{STATIC_URL }}/{{data.image}}" alt="{{data.title}}"> 
+    <br>
+<p>{{data.content|linebreaks }}</p>
+<hr>
+
+{%for comment in comments%} 
+<p><strong>{{comment.Commentor}}:</strong> {{comment.comment_text}} 
+    &nbsp  <i style="color:gray;">({{comment.created}})</i>  </p>
+{%endfor %}
+
+<H3> Comment Here</H3>
+<form method="post">
+    {%csrf_token %}
+    {{form.as_p}}
+    
+    <input type ="submit" class="btn btn-success m-1" value="Comment">
+    <hr> <br>
+</form>
+
+<ul> 
+    <ul style="text-align:center;" >
+        <li class="btn btn-white" >
+            <a href="{% url 'info' %}">Go Back...</a><br> </li>
+    </ul>
+</ul>      
+
+
+{% endblock content %}

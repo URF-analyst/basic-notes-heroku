@@ -41,9 +41,12 @@ h2 {
 #sidebar { 
     float:right;
     width:25%;
+    top: 0;
+    left: 0;
+    height:100%;
     padding:10px 10px 10px 20px;
     background:#9ff87cc9; 
-    height:100%;
+    position: fixed;
 
 }
 p.date { 

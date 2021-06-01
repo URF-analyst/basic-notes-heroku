@@ -35,3 +35,14 @@ class Notes(models.Model):
         return self.likes.count()
     def __str__(self):
         return self.title
+
+class Comment(models.Model):
+    Commentor = models.CharField(max_length=30)
+    com_mail = models.EmailField(max_length = 63)
+    comment_text = models.TextField(null=True)
+    created = models.DateTimeField(null=True, blank=True,auto_now=True)
+    blog = models.ForeignKey(Notes, on_delete=models.CASCADE)
+    hideIt = models.BooleanField(default=False,blank=True)
+     
+    def __str__(self):
+        return f"Comment by : {self.Commentor} (name)"

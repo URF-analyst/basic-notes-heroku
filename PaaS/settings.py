@@ -85,7 +85,8 @@ DATABASES = {
     }
 }
 
-db_frm_env = dj_database_url.config(default='postgres://rtibdzynvuoqyb:04691c56b5bfa2953aa2ae89e7aa0bb47b296ac5b81b8951df0c45480315671d@ec2-184-73-198-174.compute-1.amazonaws.com:5432/d3s8t8c4r7c4f3')
+db_frm_env = dj_database_url.config(
+            default='postgres://rtibdzynvuoqyb:04691c56b5bfa2953aa2ae89e7aa0bb47b296ac5b81b8951df0c45480315671d@ec2-184-73-198-174.compute-1.amazonaws.com:5432/d3s8t8c4r7c4f3')
 DATABASES['default'] = dj_database_url.config(conn_max_age=500)
 DATABASES['default'].update(db_frm_env)
 

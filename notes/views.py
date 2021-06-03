@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect
 from django.http import Http404
+from django.core.paginator import Paginator,PageNotAnInteger, EmptyPage
 from .models import Notes,Comment
 from .forms import CommentForm
 
@@ -7,8 +8,23 @@ from .forms import CommentForm
 def info(request):
     
     data = Notes.objects.all()
+    paginator = Paginator(data,2) # Show 2 contacts per page.
+    pageNum = request.GET.get('page')
+    #page_obj = paginator.page(page_number)
+    
+    try:
+        page_obj = paginator.page(pageNum)
+    except PageNotAnInteger:
+            # If page is not an integer deliver the first page
+        page_obj = paginator.page(1)
+    except EmptyPage:
+        # If page is out of range deliver last page of results
+        page_obj = paginator.page(paginator.num_pages)
+    
     context = {
-        'data':data,
+        #'data':data,
+        'data': page_obj,
+        'pageNum':pageNum,
     }
     
     return render(request, 'info.html', context)

@@ -1,0 +1,21 @@
+
+  <div class="pagination">
+    <span class="step-links">
+        {% if pageNum.has_previous %}
+            <a class = "btn btn-primary m-2" href="?page=1">&laquo; first</a>
+            <a class = "btn btn-primary m-2"  
+            href="?page={{ pageNum.previous_page_number }}">previous</a>
+        {% endif %}
+
+        <span class = "btn btn-primary m-2">
+            Page {{ pageNum.number }} of {{ pageNum.paginator.num_pages }}.
+        </span>
+
+        {% if pageNum.has_next %}
+            <a class = "btn btn-primary m-2" 
+            href="?page={{ pageNum.next_page_number }}">next</a>
+            <a class = "btn btn-primary m-2"  
+            href="?page={{ pageNum.paginator.num_pages }}">last &raquo;</a>
+        {% endif %}
+    </span>
+</div>

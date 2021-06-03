@@ -1,0 +1,29 @@
+21/05/2021 18:51
+
+the following pages were very useful in understanding the blog building in django.
+
+Sources :
+
+https://tubemint.com/django-3-tutorial/
+https://tutorial.djangogirls.org/en/
+https://codingtranquillity.herokuapp.com/blogpost/2/
+https://medium.com/djangotube/django-like-and-dislike-buttons-model-design-like-youtube-f152b95e7f21
+https://www.askpython.com/django/django-blog-app
+https://simpleisbetterthancomplex.com/tutorial/2018/11/28/advanced-form-rendering-with-django-crispy-forms.html
+https://dev.to/coderasha/how-to-add-tags-to-your-models-in-django-django-packages-series-1-3704
+https://simpleisbetterthancomplex.com/tutorial/2016/11/28/how-to-filter-querysets-dynamically.html
+https://docs.djangoproject.com/en/3.2/topics/pagination/
+
+https://www.analyticsvidhya.com/blog/2020/10/step-by-step-guide-for-deploying-a-django-application-using-heroku-for-free/
+https://github.com/heroku/python-getting-started
+https://blog.usejournal.com/deploying-django-to-heroku-connecting-heroku-postgres-fcc960d290d1
+https://blog.heroku.com/from-project-to-productionized-python
+
+python anywhere
+https://studygyaan.com/django/host-django-website-application-for-free-in-5-minutes
+https://help.pythonanywhere.com/pages/DeployExistingDjangoProject/
+
+login
+https://learndjango.com/tutorials/django-login-and-logout-tutorial
+https://simpleisbetterthancomplex.com/tutorial/2017/02/18/how-to-create-user-sign-up-view.html
+

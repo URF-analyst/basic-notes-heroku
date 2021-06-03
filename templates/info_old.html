@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}
+ 
+<script>
+  var today = new Date();
+  var date = today.getDate()+'-'+(today.getMonth()+1)+'-'+today.getFullYear()+ '  '+
+            today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  document.write("Date Today : ")
+  document.write (date)
+</script>
+{% endblock title%}
+
+{% block content %}
+
+  <h1> The Geopspatial Notes</h1>
+  <img style = "display: block;margin-left: auto;margin-right: auto;width: auto;"
+    src="static/default.png" alt="image main" 
+      width="640" height="480"> <br>
+
+  {% for dta in data %}
+  <span class = "card com m-1 p-10 col-md-8 mx-auto card-body" style="width: 45rem;">
+    <a href="{% url 'single' dta.id%}"><h4 class="card-title"
+      style =" color: brown;">{{dta.title}}</h4></a>
+
+    <p><b>Author: {{dta.author}} </b></p>
+    <p>Posted on: {{dta.created}} </p>
+
+      <img class= 'card-img' 
+      style = "display: block;margin-left: auto;margin-right: auto;width: auto;"
+      src="{{STATIC_URL }}/{{dta.image}}" alt="{{dta.title}}"
+      width="140" height="120"> <br>
+
+    <br><p>{{dta.content|linebreaks|truncatewords:15}}</p>
+    <a href="{% url 'single' dta.id%}"> Read more ...</a>
+
+  </span>
+  {% endfor %}
+
+  <hr>
+
+{% endblock content %}

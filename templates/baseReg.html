@@ -1,0 +1,65 @@
+{% load static %}
+
+<!DOCTYPE html>
+    <html lang ="en">
+    <head> 
+      <meta CHARSET="UTF-8"
+        <title>{% block title %} {% endblock title %}</title>
+        <!--
+     <link rel="stylesheet" href = "{% static "/bootstrap/css/bootstrap.min.css" %}">
+     <link rel="stylesheet" href = "{% static "/bootstrap/css/bootstrap.grid.min.css" %}">
+     <link rel="stylesheet" href = "{% static "/bootstrap/css/bootstrap.reboot.min.css" %}">
+          -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-+0n0xVW2eSR5OomGNYDnhzAbDsOXxcvSN1TPprVMTNDbiYZCxYbOOl7+AMvyTG2x" crossorigin="anonymous">
+     <link rel="shortcut icon" type="image/png" href="static/favicon.ico"/>
+     <link href="{% static "custom/blog.css" %}" rel="stylesheet">
+    </head>
+ 
+    <body>
+    <header>
+      <nav class="navbar navbar-light" style="background-color: #90d1ff;">
+        
+      <!-- Navbar content -->
+    </nav>
+  </header>
+    
+      <div id="content">
+        
+          {% block content %}
+
+          {% endblock content%}
+
+
+      </div>
+
+
+
+      <div id="sidebar">
+        <h2 style = "text-align: center;">The Heroku test </h2> <br>
+        <p style = "text-align: center;"> 
+          This blog was intially created to understand the django framework as 
+          PaaS (Platform as a Service). <br>
+          It is now being used as a place
+             to display and discuss Geospatial
+             works (mostly) of recent times which also relates to
+             my recent studies.
+        </p>
+        <p style="color:rgb(247, 84, 20);text-align: center;"> Current 'Focus' is on recent geospatial works.
+        <br> Here healthy discussion in the fields of spatial science, GIS and remote sensing 
+        is promoted in a polite language.
+       </p>
+        <br> <br><br><br><br><br> <br><br><br><br>
+
+        <p style = "text-align: center;"> <i>Created by</i> <br>
+        
+        <a style="color:blue; font-size: 120%;" href="https://www.researchgate.net/profile/Abhishek-Adhikari-2"> 
+          ABHISHEK ADHIKARI </a>
+        <br>Researcher in Remote Sensing and GIS <br>
+          <a class="btn btn-info m-2" href="/admin"> <u>Site Management<u> </a>
+          </p>
+      </div>
+
+      
+      <script src = "{% static "/bootstrap/js/bootstrap.min.js" %}"></script>
+    </body>
+    </html>

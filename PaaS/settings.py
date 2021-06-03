@@ -36,6 +36,7 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'notes',
+    #'django.contrib.gis'
     'crispy_forms',
     'crispy_bootstrap5',
     'django.contrib.admin',
@@ -135,7 +136,7 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_HOST_USER = 'aaurfanalyst@gmail.com'
 #EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
-EMAIL_HOST_PASSWORD = 'abcd0001'
+EMAIL_HOST_PASSWORD = ''
 # login logout in settings.py
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/' 

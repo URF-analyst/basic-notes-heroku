@@ -24,8 +24,25 @@
   </header>
     
       <div id="content">
-        {% block content %}
-        {% endblock content%}
+        {% if user.is_authenticated %}
+        
+          {% block content %}
+
+          {% endblock content%}
+
+        <H5>Hi {{ user.username }} </H5>
+        <p><a href="{% url 'logout' %}">Log Out</a></p>
+
+        {% else %}
+          <br> 
+          <figure class="text-center">
+            <blockquote class="blockquote">
+          <p style = 'font-size: 30px;margin-top: 150px;'>
+            You are not logged in Please Login</p>
+          <p style = 'font-size: 20px;font-weight: bold;'>
+          <a href="{% url 'login' %}">Log In</a> </p>
+        </blockquote> </figure>
+        {% endif %}
       </div>
 
 

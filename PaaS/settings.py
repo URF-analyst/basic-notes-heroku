@@ -87,6 +87,7 @@ WSGI_APPLICATION = 'PaaS.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'OPTIONS': {'charset': 'utf8mb4'},
     }
 }
 

@@ -31,7 +31,7 @@
       src="{{STATIC_URL }}/{{dta.image}}" alt="{{dta.title}}"
       width="140" height="120"> <br>
 
-    <br><p>{{dta.content|linebreaks|truncatewords:15}}</p>
+    <br><p>{{dta.content|safe|linebreaks|truncatewords:15}}</p>
     <a href="{% url 'single' dta.id%}"> Read more ...</a>
 
   </span>

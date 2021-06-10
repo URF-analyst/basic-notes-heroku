@@ -1,6 +1,8 @@
 from django.db import models
 from django.core.exceptions import ValidationError
 from django.contrib.auth.models import User
+from ckeditor.fields import RichTextField
+
 
 # Create your models here.
 def validate_image(image):
@@ -18,7 +20,7 @@ class Notes(models.Model):
                                 blank = True,null=True,default= 'static/default.png') 
                                 # mysite/media/default.png'
     
-    content = models.TextField(max_length=10000,null=True,) # roughly 1500-2000 words
+    content = RichTextField(max_length=10000,null=True) # roughly 1500-2000 words
 
     author = models.ForeignKey(User,
                               on_delete=models.CASCADE,

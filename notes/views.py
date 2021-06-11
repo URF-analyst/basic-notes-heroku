@@ -2,7 +2,15 @@ from django.shortcuts import render,redirect
 from django.http import Http404
 from django.core.paginator import Paginator,PageNotAnInteger, EmptyPage
 from .models import Notes,Comment
-from .forms import CommentForm
+from .forms import CommentForm,NewUserForm
+
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages #import messages
+from django.contrib.auth.models import Group
+from django.views.generic.edit import FormView
+from django_email_verification import send_email
+
 
 # Create your views here.
 def info(request):
@@ -57,3 +65,26 @@ def singleView(request, id):
             'comments':comments,
         }
     return render(request, 'single.html',context)
+
+#logins 
+@login_required
+def index(request):
+    return redirect(request,'login')
+
+def sign_up(request):
+    context = {}
+    form = NewUserForm(request.POST or None)
+    if request.method == "POST":
+        if form.is_valid():
+            user = form.save()
+            login(request,user)
+            group = Group.objects.get(name='viewers')
+            user.groups.add(group)
+            messages.success(request, "Registration successful." )
+            #user.is_active = False  # Example
+            send_email(user)
+            return redirect('login')
+        else:
+            messages.error(request, "Unsuccessful registration. Invalid information.")
+    context['sign_up_form']=form
+    return render(request,'registration/sign_up.html',context)

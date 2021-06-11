@@ -76,13 +76,16 @@ def sign_up(request):
     form = NewUserForm(request.POST or None)
     if request.method == "POST":
         if form.is_valid():
-            user = form.save()
+            user = form.save(commit=False)
+            user.is_active = False
+            user.save()
+            send_email(user)
             login(request,user)
             group = Group.objects.get(name='viewers')
             user.groups.add(group)
             messages.success(request, "Registration successful." )
             #user.is_active = False  # Example
-            send_email(user)
+            
             return redirect('login')
         else:
             messages.error(request, "Unsuccessful registration. Invalid information.")

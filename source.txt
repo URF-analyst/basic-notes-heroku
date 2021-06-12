@@ -28,6 +28,8 @@ https://learndjango.com/tutorials/django-login-and-logout-tutorial
 https://simpleisbetterthancomplex.com/tutorial/2017/02/18/how-to-create-user-sign-up-view.html
 https://www.ordinarycoders.com/blog/article/django-user-register-login-logout
 
+register with mail using pip install django-email-verification
+
 recaptcha
 https://simpleisbetterthancomplex.com/tutorial/2017/02/21/how-to-add-recaptcha-to-django-site.html
 https://django-simple-captcha.readthedocs.io/en/latest/usage.html

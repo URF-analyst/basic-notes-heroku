@@ -73,7 +73,7 @@ def index(request):
 
 def sign_up(request):
     context = {}
-    while request.method == "POST":
+    if request.method == "POST":
         form = NewUserForm(request.POST or None)
         # Validate the form: the captcha field will automatically
         # check the input
@@ -81,9 +81,9 @@ def sign_up(request):
             human = True
             user = form.save(commit=False)
             user.is_active = False
-            
             send_email(user)
             # add something to validate email response
+            user.is_active = True
             user.save()
             login(request,user)
             group = Group.objects.get(name='viewers')

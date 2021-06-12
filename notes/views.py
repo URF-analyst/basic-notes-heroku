@@ -82,7 +82,7 @@ def sign_up(request):
             #human = True
             user = form.save()
             login(request, user)
-            #user = form.save(commit=False)
+            user = form.save(commit=False)
             #user.is_active = False
             #send_email(user)
             # add something to validate email response
@@ -93,7 +93,6 @@ def sign_up(request):
             #messages.success(request, "Registration successful." )
             return redirect('login')
         context['sign_up_form']=form
-    else:
         form = NewUserForm()
             #messages.error(request, "Unsuccessful registration. Invalid information.")
     

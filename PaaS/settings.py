@@ -29,8 +29,8 @@ SECRET_KEY = config('SECRET_KEY')
 #SECRET_KEY = 'SECRET_KEY = config(SECRET_KEY)'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-#DEBUG = config('DEBUG')
-DEBUG = True
+DEBUG = config('DEBUG')
+#DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
@@ -135,25 +135,26 @@ USE_I18N = True
 USE_L10N = True
 
 USE_TZ = True
-'''
+
 captcha_r = [ 'captcha.helpers.math_challenge',
             'captcha.helpers.random_char_challenge',
             'captcha.helpers.word_challenge',
 ]
 
 CAPTCHA_CHALLENGE_FUNCT = random.shuffle(captcha_r)
-'''
+
 #GOOGLE_RECAPTCHA_SECRET_KEY = config('GOOGLE_RECAPTCHA_SECRET_KEY')
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 
 CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+# verify mail
 def verified_callback(user):
     user.is_active = True
-
-
+    
 EMAIL_VERIFIED_CALLBACK = verified_callback
-EMAIL_FROM_ADDRESS = 'noreply@aliasaddress.com'
+EMAIL_FROM_ADDRESS = 'aaurfanalyst@gmail.com'
 EMAIL_MAIL_SUBJECT = 'Confirm your email'
 EMAIL_MAIL_HTML = 'mail_body.html'
 EMAIL_MAIL_PLAIN = 'mail_body.txt'
@@ -166,9 +167,8 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'aaurfanalyst@gmail.com'
-#EMAIL_HOST_PASSWORD = config('EMAIL_PW')
-
-DEFAULT_FROM_EMAIL = 'noreply<no_reply@domain.com>'
+EMAIL_HOST_PASSWORD = config('EMAIL_PW')
+DEFAULT_FROM_EMAIL = 'noreply<aaurfanalyst@gmail.com>'
 # login logout in settings.py
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/' 

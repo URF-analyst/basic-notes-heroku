@@ -1,14 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Confirmation</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}
+ 
+<script>
+  var today = new Date();
+  var date = today.getDate()+'-'+(today.getMonth()+1)+'-'+today.getFullYear()+ '  '+
+            today.getHours() + ":" + today.getMinutes() + ":" + today.getSeconds();
+  document.write("Date Today : ")
+  document.write (date)
+</script>
+
+Confirmation of mail
+{% endblock title%}
+
+{% block content %}
+
 {% if success %}
 {{ user.username }}, your account is confirmed!
 {% else %}
 Error, invalid token!
 {% endif %}
-</body>
-</html>
+
+{% endblock content %}

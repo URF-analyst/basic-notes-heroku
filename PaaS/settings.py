@@ -167,7 +167,7 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'aaurfanalyst@gmail.com'
-EMAIL_HOST_PASSWORD = config('EMAIL_PW')
+#EMAIL_HOST_PASSWORD = config('EMAIL_PW')
 DEFAULT_FROM_EMAIL = 'noreply<aaurfanalyst@gmail.com>'
 
 # login logout in settings.py

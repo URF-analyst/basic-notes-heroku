@@ -11,6 +11,10 @@ def validate_image(image):
     if file_size > limit_kb * 1024:
         raise ValidationError("Max size of file is %s KB" % limit_kb)
 
+class PublishedManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(status='published')
+
 class Notes(models.Model):
     STATUS_CHOICES = (('draft', 'Draft'),('published', 'Published'),)
     title = models.CharField(max_length=63,unique_for_date='created')
@@ -30,12 +34,15 @@ class Notes(models.Model):
     status = models.CharField(max_length=10,
                               choices=STATUS_CHOICES,
                               default='draft')
-    ratings = models.ManyToManyField(User, related_name='blogpost_ratings',blank=True)
+    
+    objects = models.Manager() # default manager.
+    published = PublishedManager() # custom manager.
 
-    def number_of_likes(self):
-        return self.likes.count()
     def __str__(self):
         return self.title
+    class Meta:
+        ordering = ('-updated',)
+    
 
 class Comment(models.Model):
     Commentor = models.CharField(max_length=30)
@@ -43,9 +50,12 @@ class Comment(models.Model):
     comment_text = models.TextField(null=True)
     created = models.DateTimeField(null=True, blank=True,auto_now=True)
     blog = models.ForeignKey(Notes, on_delete=models.CASCADE)
+    ratings = models.BooleanField(default=False,blank=True)
     hideIt = models.BooleanField(default=False,blank=True)
      
     def __str__(self):
         return f"Comment by : {self.Commentor} (name)"
+    def number_of_likes(self):
+        return self.likes.count()
 
 

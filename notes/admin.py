@@ -1,5 +1,4 @@
 from django.contrib import admin
-from django.contrib.admin.sites import NotRegistered
 from .models import Comment, Notes
 #admin.site.register(Notes)
 # Register your models here.
@@ -12,4 +11,11 @@ class ArticleAdmin(admin.ModelAdmin):
     search_fields = ('title', 'content')
     prepopulated_fields = {'slug': ('title',)}
 
-admin.site.register(Comment)
+#admin.site.register(Comment)
+@admin.register(Comment)
+class NotesAdmin (admin.ModelAdmin):
+    date_hierarchy = 'created'
+    ordering = ('Commentor', 'created','hideIt','blog')
+    list_display = ('Commentor', 'created','hideIt','blog')
+    list_filter = ('hideIt','blog')
+    search_fields = ('comment_text', 'com_mail','Commentor', 'blog')

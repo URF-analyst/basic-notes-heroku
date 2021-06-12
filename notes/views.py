@@ -15,7 +15,7 @@ from django_email_verification import send_email
 # Create your views here.
 def info(request):
     
-    data = Notes.objects.all()
+    data = Notes.published.all()
     paginator = Paginator(data,2) # Show 2 contacts per page.
     pageNum = request.GET.get('page')
     #page_obj = paginator.page(page_number)
@@ -39,7 +39,7 @@ def info(request):
 
 def singleView(request, id):
     try:
-        single = Notes.objects.get(id=id)
+        single = Notes.published.get(id=id)
         comments = Comment.objects.filter(blog = single,hideIt = False)
 
     except Notes.DoesNotExist:

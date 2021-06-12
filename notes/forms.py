@@ -23,8 +23,7 @@ class NewUserForm(UserCreationForm):
     email = forms.EmailField(required=True)
     last_name =forms.CharField(max_length=30)
     first_name =forms.CharField(max_length=30)
-    captcha = CaptchaField(label='Verification code',
-    error_messages={'invalid': "Verification code error"})
+    captcha = CaptchaField(label='Verification code',error_messages={'invalid': "Verification code error"})
 
     class Meta:
         model = User

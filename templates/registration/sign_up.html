@@ -3,6 +3,16 @@
 {% endblock title%}
 
 {% block content %}
+
+<script>
+    $('.captcha').click(function () {
+        $.getJSON("/captcha/refresh/", function (result) {
+            $('.captcha').attr('src', result['image_url']);
+            $('#id_captcha_0').val(result['key'])
+        });
+
+    });
+</script>
 <!--Register--> 
 <div class="container py-5">
 <h1><p style = "text-align: center;font-size: large;padding: 20px;">

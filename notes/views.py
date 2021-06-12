@@ -73,13 +73,12 @@ def index(request):
 
 def sign_up(request):
     context = {}
-    if request.method == "POST":
+    while request.method == "POST":
         form = NewUserForm(request.POST or None)
         # Validate the form: the captcha field will automatically
         # check the input
         if form.is_valid():
             human = True
-    
             user = form.save(commit=False)
             user.is_active = False
             
@@ -89,11 +88,12 @@ def sign_up(request):
             login(request,user)
             group = Group.objects.get(name='viewers')
             user.groups.add(group)
-            messages.success(request, "Registration successful." )
+            #messages.success(request, "Registration successful." )
             return redirect('login')
         else:
-            messages.error(request, "Unsuccessful registration. Invalid information.")
-    else:
-        form = NewUserForm()
+            form = NewUserForm()
+            #messages.error(request, "Unsuccessful registration. Invalid information.")
+
+        
     context['sign_up_form']=form
     return render(request,'registration/sign_up.html',context)

@@ -15,6 +15,7 @@ import os
 import django_heroku
 from decouple import config
 import dj_database_url
+import random
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -135,6 +136,12 @@ USE_L10N = True
 
 USE_TZ = True
 
+captcha_r = [ 'captcha.helpers.math_challenge',
+            'captcha.helpers.random_char_challenge',
+            'captcha.helpers.word_challenge',
+]
+
+CAPTCHA_CHALLENGE_FUNCT = random.shuffle(captcha_r)
 
 GOOGLE_RECAPTCHA_SECRET_KEY = config('GOOGLE_RECAPTCHA_SECRET_KEY')
 

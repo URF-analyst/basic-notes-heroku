@@ -11,10 +11,10 @@
 
 
     {% load crispy_forms_tags %}         
-
+	
 	<form method="POST">
 		{% csrf_token %}
-		{{ sign_up_form}}   
+		{{ sign_up_form|crispy}}   
 		<button class="btn btn-primary" type="submit">Register</button>
 	</form>
 

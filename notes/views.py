@@ -4,7 +4,7 @@ from django.core.paginator import Paginator,PageNotAnInteger, EmptyPage
 from .models import Notes,Comment
 from .forms import CommentForm,NewUserForm
 
-from django.contrib.auth import login
+from django.contrib.auth import login, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages #import messages
 from django.contrib.auth.models import Group
@@ -73,21 +73,26 @@ def index(request):
 
 def sign_up(request):
     context = {}
+    
     if request.method == "POST":
         form = NewUserForm(request.POST or None)
         # Validate the form: the captcha field will automatically
         # check the input
         if form.is_valid():
-            human = True
-            user = form.save(commit=False)
-            user.is_active = False
-            send_email(user)
+            #human = True
+            form.save()
+            username = form.cleaned_data.get('username')
+            password1 = form.cleaned_data.get('password1')
+            user = authenticate(username=username, password=password1)
+            login(request, user)
+            #user = form.save(commit=False)
+            #user.is_active = False
+            #send_email(user)
             # add something to validate email response
             user.is_active = True
-            user.save()
-            login(request,user)
             group = Group.objects.get(name='viewers')
             user.groups.add(group)
+            user.save()
             #messages.success(request, "Registration successful." )
             return redirect('login')
         else:

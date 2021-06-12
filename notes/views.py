@@ -73,10 +73,8 @@ def index(request):
 
 def sign_up(request):
     context = {}
-    form = NewUserForm(request.POST or None)
     if request.method == "POST":
-        form = NewUserForm(request.POST)
-
+        form = NewUserForm(request.POST or None)
         # Validate the form: the captcha field will automatically
         # check the input
         if form.is_valid():

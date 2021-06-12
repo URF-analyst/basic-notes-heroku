@@ -3,6 +3,7 @@ from datetime import datetime
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from captcha.fields import CaptchaField
+import random
 
 def get_now():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -18,11 +19,15 @@ class CommentForm(forms.Form):
 
 # Create new user forms here.
 
+captcha_r = [ 'captcha.helpers.math_challenge',
+            'captcha.helpers.random_char_challenge',
+            'captcha.helpers.word_challenge',
+]
 class NewUserForm(UserCreationForm):
     email = forms.EmailField(required=True)
     last_name =forms.CharField(max_length=30)
     first_name =forms.CharField(max_length=30)
-    captcha = CaptchaField()
+    captcha = CaptchaField(CAPTCHA_CHALLENGE_FUNCT = random.shuffle(captcha_r))
 
     class Meta:
         model = User

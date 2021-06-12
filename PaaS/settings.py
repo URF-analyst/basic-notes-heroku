@@ -28,8 +28,8 @@ SECRET_KEY = config('SECRET_KEY')
 #SECRET_KEY = 'SECRET_KEY = config(SECRET_KEY)'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-#DEBUG = config('DEBUG')
-DEBUG = True
+DEBUG = config('DEBUG')
+#DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
@@ -136,7 +136,7 @@ USE_L10N = True
 USE_TZ = True
 
 
-#GOOGLE_RECAPTCHA_SECRET_KEY = config('CAPTCHA')
+GOOGLE_RECAPTCHA_SECRET_KEY = config('GOOGLE_RECAPTCHA_SECRET_KEY')
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 

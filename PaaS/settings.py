@@ -29,8 +29,8 @@ SECRET_KEY = config('SECRET_KEY')
 #SECRET_KEY = 'SECRET_KEY = config(SECRET_KEY)'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG')
-#DEBUG = True
+#DEBUG = config('DEBUG')
+DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
@@ -143,7 +143,7 @@ captcha_r = [ 'captcha.helpers.math_challenge',
 
 CAPTCHA_CHALLENGE_FUNCT = random.shuffle(captcha_r)
 
-GOOGLE_RECAPTCHA_SECRET_KEY = config('GOOGLE_RECAPTCHA_SECRET_KEY')
+#GOOGLE_RECAPTCHA_SECRET_KEY = config('GOOGLE_RECAPTCHA_SECRET_KEY')
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 
@@ -166,7 +166,7 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'aaurfanalyst@gmail.com'
-EMAIL_HOST_PASSWORD = config('EMAIL_PW')
+#EMAIL_HOST_PASSWORD = config('EMAIL_PW')
 
 DEFAULT_FROM_EMAIL = 'noreply<no_reply@domain.com>'
 # login logout in settings.py

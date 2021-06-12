@@ -95,8 +95,9 @@ def sign_up(request):
             user.save()
             #messages.success(request, "Registration successful." )
             return redirect('login')
-        else:
-            form = NewUserForm()
+        context['sign_up_form']=form
+    else:
+        form = NewUserForm()
             #messages.error(request, "Unsuccessful registration. Invalid information.")
-    context['sign_up_form']=form
+    
     return render(request,'registration/sign_up.html',context)

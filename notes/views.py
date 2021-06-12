@@ -82,11 +82,10 @@ def sign_up(request):
             #human = True
             user = form.save()
             login(request, user)
-            user = form.save(commit=False)
-            #user.is_active = False
-            #send_email(user)
-            # add something to validate email response
-            user.is_active = True
+            user = form.save()
+            user.is_active = False
+            send_email(user)
+            #user.is_active = True
             group = Group.objects.get(name='viewers')
             user.groups.add(group)
             user.save()
@@ -94,6 +93,6 @@ def sign_up(request):
             return redirect('login')
         context['sign_up_form']=form
         form = NewUserForm()
-            #messages.error(request, "Unsuccessful registration. Invalid information.")
+        #messages.error(request, "Unsuccessful registration. Invalid information.")
     
     return render(request,'registration/sign_up.html',context)

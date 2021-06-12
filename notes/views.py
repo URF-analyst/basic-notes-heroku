@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect
-from django.http import Http404
+from django.template import loader  
+from django.http import Http404,HttpResponse  
 from django.core.paginator import Paginator,PageNotAnInteger, EmptyPage
 from .models import Notes,Comment
 from .forms import CommentForm,NewUserForm
@@ -13,6 +14,10 @@ from django_email_verification import send_email
 
 
 # Create your views here.
+def portfolio(request):
+    template = loader.get_template('index.html')
+    return HttpResponse(template.render())
+
 def info(request):
     
     data = Notes.published.all()

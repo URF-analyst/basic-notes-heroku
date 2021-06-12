@@ -1,0 +1,221 @@
+{% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Resume - ABHISHEK ADHIKARI</title>
+        <link rel="icon" type="image/x-icon" href="{% static 'portfolio/assets/img/favicon.ico' %}" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v5.15.3/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap) -->
+        <link href=" {% static 'portfolio/css/styles.css' %}" rel="stylesheet" /> 
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
+            <a class="navbar-brand js-scroll-trigger" href="#page-top">
+                <span class="d-block d-lg-none">ABHISHEK ADHIKARI</span>
+                <span class="d-none d-lg-block"><img class="img-fluid img-profile rounded-circle mx-auto mb-2" 
+                    src="{% static 'portfolio/assets/img/profile.jpg' %}" alt="..." /></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#interests">Interests</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#awards">Accomplishments</a></li>
+                </ul>
+            </div>
+            <a style = "color: blue;transform: scale(1, 1);text-decoration: underline;font-weight: bold;"
+            href="{% url 'info' %}"> GO BACK TO NOTES</a> <br>
+        </nav>
+        <!-- Page Content-->
+        <div class="container-fluid p-0">
+            <!-- About-->
+            <section class="resume-section" id="about">
+                <div class="resume-section-content">
+                    <h1 class="mb-0">
+                        ABHISHEK ADHIKARI
+                    </h1>
+                    <div class="subheading mb-5">
+                        CED, IIT Roorkee · Uttarakhand · India ·
+                        <a href="mailto:aaurfanalyst@gmail.com?subject = Contact&body = Message">aaurfanalyst@gmail.com</a>
+                    </div>
+                    <p class="lead mb-5">I am an experienced specialist in Remote Sesning and Geo-spatial technologies. I also use Django based frameworks 
+                        to make web apps in order to provide geopspatial services. Currently (yr.2021) I am pursuing Ph.D. at C.E.D. (Geomatics) department at IIT Roorkee under 
+                        <a href = 'https://civil.iitr.ac.in/CE?Uid=garg_fce'>Prof. R D Garg </a>and 
+                        <a href = 'https://www.bits-pilani.ac.in/pilani/anupamsinghal/profile'> Prof Anup Singhal </a>.
+                        </p>
+                    <div class="social-icons">
+                        <a class="social-icon" href="https://www.linkedin.com/in/abhishek-adhikari1"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="social-icon" href="https://github.com/URF-analyst"><i class="fab fa-github"></i></a>
+                        <!--<a class="social-icon" href="#!"><i class="fab fa-twitter"></i></a>
+                        <a class="social-icon" href="#!"><i class="fab fa-facebook-f"></i></a> -->
+                    </div>
+                </div>
+            </section>
+            <hr class="m-0" />
+            <!-- Education-->
+            <section class="resume-section" id="education">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">Education</h2>
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">B.Tech. IN ECE</h3>
+                            <div class="subheading mb-3">GBPUAT Pantnagar</div>
+                            <p>The College of Technology at GBPUAT Pantnagar has good facility and few renowned faculty to learn basics of Electronics and Communication.
+                                The ECE as a subject is one of field specialization that one must pursue in order to understand RS and GIS 
+                                (Remote Sensing and Geo Iinformation Systems), ML (Machine Learning), Basic working of modern digital instruments and Digital communications. 
+                            </p>
+                        </div>
+                        <div class="flex-shrink-0"><span class="text-primary">2012- 2016</span></div>
+                    </div>
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">M. Tech. in RS and GIS </h3>
+                            <div class="subheading mb-3">IIRS Dehradun</div>
+                            <p>
+                                IIRS-ISRO is a prestigious Research Institute in Dehradun. IIRS is home to few famous IIRS-ISRO 
+                                research scientists in various Remote sensing based applications. Under their Guidance students not only learns about their field but also 
+                                gets first hand experience in latest research technologies and basics steps in the research world.
+                            </p>
+                        </div>
+                        <div class="flex-shrink-0"><span class="text-primary">2016 - 2019</span></div>
+                    </div>
+                    <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
+                        <div class="flex-grow-1">
+                            <h3 class="mb-0">Ph.D. in Geomatics</h3>
+                            <div class="subheading mb-3"> IIT Roorkee</div>
+                            <p>
+                                IIT Roorkee is one of the renowned academic and research institute in India. The Geomatics specialization at CED department
+                                is known for its fair-share in pioneer research in the field of surveying, remote sensing, GIS and applications.
+                                It harbors institute's survey mueseum dating back to early days of modern civil engineering in India for Ganga canal.
+                            </p>
+                        </div>
+                        <div class="flex-shrink-0"><span class="text-primary">2019 - Present</span></div>
+                    </div>
+                    
+                </div>
+            </section>
+            <hr class="m-0" />
+            <!-- Skills-->
+            <section class="resume-section" id="skills">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">Skills</h2>
+                    <div class="subheading mb-3">Programming Languages & Tools</div>
+                    <ul class="fa-ul mb-0">
+                        <li style = "word-spacing: 10px;"><i class="fas fa-arrow-circle-right"></i>  Python </li>
+                        <li style = "word-spacing: 10px;"><i class="fas fa-arrow-circle-right"></i>  Django </li>
+                        <li style = "word-spacing: 10px;"><i class="fas fa-arrow-circle-right"></i>  R </li>
+                        <li style = "word-spacing: 10px;"><i class="fas fa-arrow-circle-right"></i>  Matlab </li>
+                        <li style = "word-spacing: 10px;"><i class="fas fa-arrow-circle-right"></i>  C++ </li>
+                        <li style = "word-spacing: 10px;"><i class="fas fa-arrow-circle-right"></i>  Geo-spatial-tools(QGIS,ArcGIS,...) </li>
+
+                    </ul>
+                    <br>
+                    <div class="subheading mb-3">Work done</div>
+                    <ul class="fa-ul mb-0" style="padding-left:20px;" >
+                        <li >
+                            <span class="fa-li"><i class="fas fa-check"></i></span>
+                            Aerial/UAV Planning and surveying
+                        </li>
+                        <li>
+                            <span class="fa-li"><i class="fas fa-check"></i></span>
+                            Satellite data time-series analysis
+                        </li>
+                        <li>
+                            <span class="fa-li"><i class="fas fa-check"></i></span>
+                            Site suitability planning
+                        </li>
+                        <li>
+                            <span class="fa-li"><i class="fas fa-check"></i></span>
+                            Geo-spatial data collection tools
+                        </li>
+                        <li>
+                            <span class="fa-li"><i class="fas fa-check"></i></span>
+                            Orchard geo-management
+                        </li>
+                        <li>
+                            <span class="fa-li"><i class="fas fa-check"></i></span>
+                            Soil spectra analysis
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            <hr class="m-0" />
+            <!-- Interests-->
+            <section class="resume-section" id="interests">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">Interests</h2>
+                    <p class="mb-0"> Apart from developing tools and geospatial analysis I am also interested in various activities. 
+                        <br>Few of them are : <br>
+                        <ul class="fa-ul mb-0" style="padding-left:20px;" >
+                            <li style="margin: 5px 0;">
+                                <span class="fa-li"><i class="fa fa-camera"></i></span>
+                                Photography
+                            </li>
+                            <li style="margin: 5px 0;">
+                                <span class="fa-li"><i class="fas fa-baseball-ball"></i></span>
+                                Sports
+                            </li>
+                            <li style="margin: 5px 0;">
+                                <span class="fa-li"><i class="fas fa-biking"></i></span>
+                                Cycling and traveling
+                            </li>
+                            <li style="margin: 5px 0;">
+                                <span class="fa-li"><i class="fas fa-laptop"></i></span>
+                                Web surfing and streaming
+                            </li>
+                            <br>
+                    </p>
+                    <p class="mb-0" >When indoors, I watch animated, historical sci-fi or fantasy genre movies and television shows, 
+                        also I spend a large amount of my free time exploring the latest technology advancements in the field of basic sciences, geo-spatial and UAV innovations.</p>
+                </div>
+            </section>
+            <hr class="m-0" />
+            <!-- Awards-->
+            <section class="resume-section" id="awards">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">Accomplishments</h2>
+                    <ul class="fa-ul mb-0">
+                        <li>
+                            <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
+                            Attended and Presented paper in UASG-2019 conference
+                        </li>
+                        <li>
+                            <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span> <a href="https://doi.org/10.1007/s12524-020-01240-2">
+                            Paper published on " An Integrated Object and Machine Learning Approach for Tree Canopy Extraction from UAV Datasets "</a>
+                        </li>
+                        <li>
+                            <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
+                            Attended and Presented paper in ISRS-NS 2020 conference
+                        </li> 
+                        <li>
+                            <span class="fa-li"><i class="fas fa-trophy text-warning"></i></span>
+                            Attended and Presented paper in UASG-2021 conference
+                        </li>
+
+
+                    </ul>
+                </div>
+            </section>
+        </div>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+        <footer>
+           <p style = "text-align: center;"><a href = 'https://startbootstrap.com/theme/resume'> 
+              source of this template.</a></p>
+          </footer>
+    </body>
+</html>

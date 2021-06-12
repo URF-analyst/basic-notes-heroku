@@ -2,6 +2,7 @@ from django import forms
 from datetime import datetime
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from captcha.fields import CaptchaField
 
 def get_now():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -21,6 +22,7 @@ class NewUserForm(UserCreationForm):
     email = forms.EmailField(required=True)
     last_name =forms.CharField(max_length=30)
     first_name =forms.CharField(max_length=30)
+    captcha = CaptchaField()
 
     class Meta:
         model = User

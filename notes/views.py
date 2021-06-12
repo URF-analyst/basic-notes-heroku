@@ -11,10 +11,6 @@ from django.contrib.auth.models import Group
 from django.views.generic.edit import FormView
 from django_email_verification import send_email
 
-import json
-import urllib
-from django.conf import settings
-
 
 # Create your views here.
 def info(request):
@@ -79,36 +75,27 @@ def sign_up(request):
     context = {}
     form = NewUserForm(request.POST or None)
     if request.method == "POST":
-        if form.is_valid():
-            ''' Begin reCAPTCHA validation '''
-            recaptcha_response = request.POST.get('g-recaptcha-response')
-            url = 'https://www.google.com/recaptcha/api/siteverify'
-            values = {
-                'secret': settings.GOOGLE_RECAPTCHA_SECRET_KEY,
-                'response': recaptcha_response
-            }
-            data = urllib.parse.urlencode(values).encode()
-            req =  urllib.request.Request(url, data=data)
-            response = urllib.request.urlopen(req)
-            result = json.loads(response.read().decode())
-            ''' End reCAPTCHA validation '''
+        form = NewUserForm(request.POST)
 
-            if result['success']:
-        
-                user = form.save(commit=False)
-                user.is_active = False
-                
-                send_email(user)
-                # add something to validate email response
-                user.save()
-                login(request,user)
-                group = Group.objects.get(name='viewers')
-                user.groups.add(group)
-                messages.success(request, "Registration successful." )
-           
+        # Validate the form: the captcha field will automatically
+        # check the input
+        if form.is_valid():
+            human = True
+    
+            user = form.save(commit=False)
+            user.is_active = False
             
+            send_email(user)
+            # add something to validate email response
+            user.save()
+            login(request,user)
+            group = Group.objects.get(name='viewers')
+            user.groups.add(group)
+            messages.success(request, "Registration successful." )
             return redirect('login')
         else:
             messages.error(request, "Unsuccessful registration. Invalid information.")
+    else:
+        form = NewUserForm()
     context['sign_up_form']=form
     return render(request,'registration/sign_up.html',context)

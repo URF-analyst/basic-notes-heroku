@@ -24,6 +24,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('PaaS/', include('django.contrib.auth.urls')),
     path('email/', include(email_urls)),
+    path('captcha/', include('captcha.urls')),
 	
 
 ]

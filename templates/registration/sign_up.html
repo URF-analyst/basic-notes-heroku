@@ -12,9 +12,7 @@
 
 	<form method="POST">
 		{% csrf_token %}
-		{{ sign_up_form|crispy }}   
-		<script src='https://www.google.com/recaptcha/api.js'></script>
-		<div class="g-recaptcha" data-sitekey="6LfDIyobAAAAACfuueCV11wp31ImzZoruwc8X_v1"></div>                 
+		{{ sign_up_form|crispy }}                    
 		<button class="btn btn-primary" type="submit">Register</button>
 	</form>
 	<p class="text-center">If you already have an account, 

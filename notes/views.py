@@ -4,7 +4,7 @@ from django.core.paginator import Paginator,PageNotAnInteger, EmptyPage
 from .models import Notes,Comment
 from .forms import CommentForm,NewUserForm
 
-from django.contrib.auth import login, authenticate
+from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages #import messages
 from django.contrib.auth.models import Group
@@ -80,10 +80,7 @@ def sign_up(request):
         # check the input
         if form.is_valid():
             #human = True
-            form.save()
-            username = form.cleaned_data.get('username')
-            rpassword1 = form.cleaned_data.get('password1')
-            user = authenticate(username=username, password=rpassword1)
+            user = form.save()
             login(request, user)
             #user = form.save(commit=False)
             #user.is_active = False

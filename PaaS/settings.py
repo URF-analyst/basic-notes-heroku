@@ -135,14 +135,14 @@ USE_I18N = True
 USE_L10N = True
 
 USE_TZ = True
-
+'''
 captcha_r = [ 'captcha.helpers.math_challenge',
             'captcha.helpers.random_char_challenge',
             'captcha.helpers.word_challenge',
 ]
 
 CAPTCHA_CHALLENGE_FUNCT = random.shuffle(captcha_r)
-
+'''
 #GOOGLE_RECAPTCHA_SECRET_KEY = config('GOOGLE_RECAPTCHA_SECRET_KEY')
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"

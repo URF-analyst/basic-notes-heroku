@@ -82,8 +82,8 @@ def sign_up(request):
             #human = True
             form.save()
             username = form.cleaned_data.get('username')
-            password1 = form.cleaned_data.get('password1')
-            user = authenticate(username=username, password=password1)
+            rpassword1 = form.cleaned_data.get('password1')
+            user = authenticate(username=username, password=rpassword1)
             login(request, user)
             #user = form.save(commit=False)
             #user.is_active = False
@@ -98,7 +98,5 @@ def sign_up(request):
         else:
             form = NewUserForm()
             #messages.error(request, "Unsuccessful registration. Invalid information.")
-
-        
     context['sign_up_form']=form
     return render(request,'registration/sign_up.html',context)

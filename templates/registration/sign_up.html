@@ -4,15 +4,6 @@
 
 {% block content %}
 
-<script>
-    $('.captcha').click(function () {
-        $.getJSON("/captcha/refresh/", function (result) {
-            $('.captcha').attr('src', result['image_url']);
-            $('#id_captcha_0').val(result['key'])
-        });
-
-    });
-</script>
 <!--Register--> 
 <div class="container py-5">
 <h1><p style = "text-align: center;font-size: large;padding: 20px;">
@@ -23,7 +14,7 @@
 	<form method="POST">
 		{% csrf_token %}
 		{{ sign_up_form|crispy }}   
-		<button class='js-captcha-refresh'></button>                 
+	         
 		<button class="btn btn-primary" type="submit">Register</button>
 	</form>
 	<p class="text-center">If you already have an account, 

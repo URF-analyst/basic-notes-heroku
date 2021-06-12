@@ -57,5 +57,16 @@ class Comment(models.Model):
         return f"Comment by : {self.Commentor} (name)"
     def number_of_likes(self):
         return self.likes.count()
-
-
+'''
+class Portfolios(models.Model):
+    pic = models.ImageField(upload_to="static/images/",  validators=[validate_image],
+                                blank = True,null=True) 
+    Name = models.CharField(max_length=39)
+    Philosophy = models.TextField(null=True) 
+    Resume = RichTextField(null=True)
+    Goals = models.TextField(null=True)
+    Skills = RichTextField(null=True)
+    works = RichTextField(null=True)
+    def __str__(self):
+        return self.Name
+'''

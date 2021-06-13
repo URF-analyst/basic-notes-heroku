@@ -59,7 +59,7 @@ INSTALLED_APPS = [
 # Google Drive Storage Settings
 #
 GOOGLE_DRIVE_STORAGE_JSON_KEY_FILE_CONTENTS = config ('GOOGLE_DRIVE_STORAGE_JSON_KEY_FILE_CONTENTS')
-#GOOGLE_DRIVE_STORAGE_JSON_KEY_FILE = '<path to your json private key file>'
+GOOGLE_DRIVE_STORAGE_JSON_KEY_FILE = False
 #GOOGLE_DRIVE_STORAGE_MEDIA_ROOT = '<base google drive path for file uploads>' # OPTIONAL
 
 

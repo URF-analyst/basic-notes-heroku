@@ -18,18 +18,13 @@ import dj_database_url
 import random
 
 # cloudinary
-import cloudinary
-import cloudinary.uploader
-import cloudinary.api
-
 #adding config
-cloudinary.config( 
-  cloud_name = "abh15hek", 
-  api_key = "711583561685182", 
-  api_secret = config('API_Secret')
-)
-#or
+
 CLOUDINARY_URL=config('CLOUDINARY_URL')
+
+MEDIA_URL = '/media/'  # or any prefix you choose
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent

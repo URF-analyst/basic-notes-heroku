@@ -40,3 +40,5 @@ https://django-simple-captcha.readthedocs.io/en/latest/usage.html
 images
 https://github.com/un1t/django-resized
 https://devcenter.heroku.com/articles/cloudinary
+https://pypi.org/project/django-cloudinary-storage/
+https://www.section.io/engineering-education/uploading-images-to-cloudinary-from-django-application/

@@ -20,7 +20,8 @@
       </p>
     <br>
     <img style="width: 640px; height: 480px;object-fit: contain;"
-    src="{{STATIC_URL }}/{{data.image}}" alt="{{data.title}}"> 
+    src="{{ data.image.url }}" alt="{{data.title}}">
+    <!-- src="{{STATIC_URL }}/{{data.image}}" alt="{{data.title}}" --> 
     <br>
 <p>{{data.content|safe|linebreaks }}</p>
 <hr>

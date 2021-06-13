@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "baseReg.html" %}
 
 {% block title %}
  
@@ -14,7 +14,7 @@ Confirmation of mail
 {% endblock title%}
 
 {% block content %}
-
+<p style = "text-align: center;font-size: large;padding: 20px;">
 {% if success %}
 Hi {{ user.username }} !, your account is confirmed!
 {% else %}
@@ -22,5 +22,5 @@ Error, invalid token!
 {% endif %}
 <br>
 Go Back to <a href="{% url 'login' %}">Log In</a> Page.
-
+</p>
 {% endblock content %}

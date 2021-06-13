@@ -52,11 +52,16 @@
 body {
   margin: 0;
   font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 400;
   line-height: 1.5;
   color: #212529;
-  background-color: rgba(121, 172, 192, 0.7);
+  background-image: url("bckgnd.jpg");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  opacity: 0.9;
+  background-color: rgba(200, 232, 245, 0.7);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
@@ -127,10 +132,14 @@ h6, .h6 {
 }
 
 p {
+  font-size: 1.2rem;
   margin-top: 0;
   margin-bottom: 1rem;
 }
 
+li {
+  font-size: 1.2rem;
+}
 abbr[title],
 abbr[data-bs-original-title] {
   -webkit-text-decoration: underline dotted;
@@ -10887,7 +10896,7 @@ p.lead {
   text-transform: uppercase;
 }
 #sideNav .navbar-toggler:focus {
-  outline-color: #d48a6e;
+  outline-color: #2a8018;
 }
 
 @media (min-width: 992px) {

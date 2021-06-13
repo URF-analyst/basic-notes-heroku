@@ -29,8 +29,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'SECRET_KEY = config(SECRET_KEY)'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG')
-#DEBUG = True
+#DEBUG = config('DEBUG')
+DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
@@ -167,7 +167,7 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'aaurfanalyst@gmail.com'
-EMAIL_HOST_PASSWORD = config('EMAIL_PW')
+#EMAIL_HOST_PASSWORD = config('EMAIL_PW')
 DEFAULT_FROM_EMAIL = 'noreply<aaurfanalyst@gmail.com>'
 #password reset
 EMAIL_FILE_PATH = str(BASE_DIR.joinpath('sent_emails'))

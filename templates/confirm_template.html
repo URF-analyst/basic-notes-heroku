@@ -16,9 +16,11 @@ Confirmation of mail
 {% block content %}
 
 {% if success %}
-{{ user.username }}, your account is confirmed!
+Hi {{ user.username }} !, your account is confirmed!
 {% else %}
 Error, invalid token!
 {% endif %}
+<br>
+Go Back to <a href="{% url 'login' %}">Log In</a> Page.
 
 {% endblock content %}

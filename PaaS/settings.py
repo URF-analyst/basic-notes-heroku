@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'ckeditor',
     'django_email_verification',
     'captcha',
+    'django_dropbox_storage',
 
 ]
 
@@ -135,6 +136,12 @@ USE_I18N = True
 USE_L10N = True
 
 USE_TZ = True
+'''
+DEFAULT_FILE_STORAGE = 'django_dropbox_storage.storage.DropboxStorage'
+DROPBOX_CONSUMER_KEY =  'ql4sxbxf1woz7n1'
+DROPBOX_CONSUMER_SECRET = config (DROPBOX_CONSUMER_SECRET)
+DROPBOX_ACCESS_TOKEN_SECRET = ''
+'''
 '''
 captcha_r = [ 'captcha.helpers.math_challenge',
             'captcha.helpers.random_char_challenge',

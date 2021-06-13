@@ -3,9 +3,10 @@ from django.core.exceptions import ValidationError
 from django.contrib.auth.models import User
 from ckeditor.fields import RichTextField
 
-from django_dropbox_storage.storage import DropboxStorage
+from gdstorage.storage import GoogleDriveStorage
 
-DROPBOX_STORAGE = DropboxStorage()
+# Define Google Drive Storage
+gd_storage = GoogleDriveStorage()
 
 # Create your models here.
 def validate_image(image):
@@ -23,14 +24,11 @@ class Notes(models.Model):
     STATUS_CHOICES = (('draft', 'Draft'),('published', 'Published'),)
     title = models.CharField(max_length=63,unique_for_date='created')
     slug = models.SlugField(max_length=250,null=True,unique_for_date='created')
-    '''
+
     image = models.ImageField(upload_to="static/images/",  validators=[validate_image],
-                                blank = True,null=True,default= 'static/default.png') 
+                                blank = True,null=True,default= 'static/default.png',
+                                storage=gd_storage ) 
                                 # media/default.png'
-    '''
-    image = models.ImageField(upload_to='media', storage=DROPBOX_STORAGE,
-                               validators=[validate_image],
-                                blank = True,null=True,)
     content = RichTextField(max_length=10000,null=True) # roughly 1500-2000 words
 
     author = models.ForeignKey(User,

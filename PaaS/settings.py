@@ -51,9 +51,17 @@ INSTALLED_APPS = [
     'ckeditor',
     'django_email_verification',
     'captcha',
-    'django_dropbox_storage',
+    'gdstorage',
 
 ]
+
+#
+# Google Drive Storage Settings
+#
+GOOGLE_DRIVE_STORAGE_JSON_KEY_FILE_CONTENTS = config ('GOOGLE_DRIVE_STORAGE_JSON_KEY_FILE_CONTENTS')
+#GOOGLE_DRIVE_STORAGE_JSON_KEY_FILE = '<path to your json private key file>'
+#GOOGLE_DRIVE_STORAGE_MEDIA_ROOT = '<base google drive path for file uploads>' # OPTIONAL
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -136,12 +144,8 @@ USE_I18N = True
 USE_L10N = True
 
 USE_TZ = True
-'''
-DEFAULT_FILE_STORAGE = 'django_dropbox_storage.storage.DropboxStorage'
-DROPBOX_CONSUMER_KEY =  'ql4sxbxf1woz7n1'
-DROPBOX_CONSUMER_SECRET = config (DROPBOX_CONSUMER_SECRET)
-DROPBOX_ACCESS_TOKEN_SECRET = ''
-'''
+
+
 '''
 captcha_r = [ 'captcha.helpers.math_challenge',
             'captcha.helpers.random_char_challenge',

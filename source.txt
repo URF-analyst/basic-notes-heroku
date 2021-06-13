@@ -37,4 +37,6 @@ recaptcha
 https://simpleisbetterthancomplex.com/tutorial/2017/02/21/how-to-add-recaptcha-to-django-site.html
 https://django-simple-captcha.readthedocs.io/en/latest/usage.html
 
+images
 https://github.com/un1t/django-resized
+https://devcenter.heroku.com/articles/cloudinary

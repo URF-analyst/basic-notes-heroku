@@ -1,3 +1,4 @@
+cloudinary==1.25.0
 crispy-bootstrap5==0.3.1
 django-ckeditor==6.1.0
 django-googledrive-storage==1.5.2

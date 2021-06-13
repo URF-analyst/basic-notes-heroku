@@ -3,10 +3,7 @@ from django.core.exceptions import ValidationError
 from django.contrib.auth.models import User
 from ckeditor.fields import RichTextField
 
-from gdstorage.storage import GoogleDriveStorage
-
-# Define Google Drive Storage
-gd_storage = GoogleDriveStorage()
+from cloudinary.models import CloudinaryField
 
 # Create your models here.
 def validate_image(image):
@@ -24,11 +21,12 @@ class Notes(models.Model):
     STATUS_CHOICES = (('draft', 'Draft'),('published', 'Published'),)
     title = models.CharField(max_length=63,unique_for_date='created')
     slug = models.SlugField(max_length=250,null=True,unique_for_date='created')
-
+    '''
     image = models.ImageField(upload_to="static/images/",  validators=[validate_image],
-                                blank = True,null=True,default= 'static/default.png',
-                                storage=gd_storage ) 
+                                blank = True,null=True,default= 'static/default.png') 
                                 # media/default.png'
+    '''
+    image = CloudinaryField('image')
     content = RichTextField(max_length=10000,null=True) # roughly 1500-2000 words
 
     author = models.ForeignKey(User,

@@ -17,6 +17,20 @@ from decouple import config
 import dj_database_url
 import random
 
+# cloudinary
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
+
+#adding config
+cloudinary.config( 
+  cloud_name = "abh15hek", 
+  api_key = "711583561685182", 
+  api_secret = config('API_Secret')
+)
+#or
+CLOUDINARY_URL=config('CLOUDINARY_URL')
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -51,7 +65,7 @@ INSTALLED_APPS = [
     'ckeditor',
     'django_email_verification',
     'captcha',
-    'gdstorage',
+    'cloudinary',
 
 ]
 

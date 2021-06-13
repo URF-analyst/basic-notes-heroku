@@ -4,8 +4,8 @@ from .models import Comment, Notes
 # Register your models here.
 @admin.register(Notes)
 class ArticleAdmin(admin.ModelAdmin):
-    date_hierarchy = 'updated'
-    ordering = ('status', 'created')
+    date_hierarchy = 'created'
+    ordering = ('status', 'created','updated')
     list_display = ('title', 'author', 'status','created')
     list_filter = ('status', 'created', 'author')
     search_fields = ('title', 'content')

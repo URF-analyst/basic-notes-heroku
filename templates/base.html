@@ -33,6 +33,8 @@
         <H5> <a href="{% url 'info' %}">Goto Main Page</a> </H5><br>
         <H5>Hi {{ user.username }} </H5>
         <p><a href="{% url 'logout' %}">Log Out</a></p>
+        <br>
+        <a href="{% url 'delete' %}">Click here to delete account.</a>
 
         {% else %}
           <br> 
@@ -42,8 +44,6 @@
             You are not logged in Please Login</p>
           <p style = 'font-size: 20px;font-weight: bold;'>
           <a href="{% url 'login' %}">Log In</a> 
-          <br>
-          <a href="{% url 'delete' %}">Click here to delete account.</a>
         </p>
         </blockquote> </figure>
         {% endif %}

@@ -18,7 +18,7 @@ from django_email_verification import send_email
 
 # Create your views here.
 def portfolio(request):
-    template = loader.get_template('index.html')
+    template = loader.get_template('prtfolio.html')
     return HttpResponse(template.render())
 
 def info(request):

@@ -3,7 +3,7 @@ from django.template import loader
 from django.http import Http404,HttpResponse  
 from django.core.paginator import Paginator,PageNotAnInteger, EmptyPage
 from .models import Notes,Comment
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 from .forms import CommentForm,NewUserForm
 
 from django.views.generic.edit import DeleteView
@@ -105,6 +105,8 @@ def sign_up(request):
     
     return render(request,'registration/sign_up.html',context)
 
+
+User = get_user_model()
 class DeleteUser(DeleteView):
     model = User
     success_url = reverse_lazy('info')

@@ -33,8 +33,9 @@
         <H5> <a href="{% url 'info' %}">Goto Main Page</a> </H5><br>
         <H5>Hi {{ user.username }} </H5>
         <p><a href="{% url 'logout' %}">Log Out</a></p>
+        
+        <a href="{% url 'delete_user' %}">Click here to delete account.</a>
         <br>
-        <a href="{% url 'delete' %}">Click here to delete account.</a>
 
         {% else %}
           <br> 

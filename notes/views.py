@@ -107,4 +107,5 @@ def sign_up(request):
 
 class DeleteUser(DeleteView):
     model = User
-    success_url = reverse_lazy('registration/sign_up.html')
+    success_url = reverse_lazy('info')
+    template_name = 'registration/delete.html'

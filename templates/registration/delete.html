@@ -23,12 +23,12 @@ input[type=submit] {
         {% csrf_token %}
         
             Are you sure you want to delete your account? <br>
-        <input type="submit" value="Confirm">
+        <input type="submit" value=" CONFIRM ">
         
     </form>
-    <br><br>
-    <a href="{% url 'info' %}">Goto Main Page</a> 
-    
+    <br><br><br>
+    <a href="{% url 'info' %}">Go Back. </a> 
+
     {% else %}
     <a href="{% url 'login' %}">Log In</a> 
     {% endif %}

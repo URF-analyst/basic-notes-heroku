@@ -32,11 +32,11 @@
         <br>
         <H5> <a href="{% url 'info' %}">Goto Main Page</a> </H5><br>
         <H5>Hi {{ user.username }} </H5>
-        <p><a href="{% url 'logout' %}">Log Out</a></p>
+        <p><a href="{% url 'logout' %}">Log Out</a>
+        <a href="{% url 'delete_user' user.id %}"><button type="button" class="btn btn-danger">
+          Click here to delete account.</button></a> <br> </p>
         
-        <a href="{% url 'delete_user' user.id %}">Click here to delete account.</a>
-        <br>
-
+      
         {% else %}
           <br> 
           <figure class="text-center">

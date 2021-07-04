@@ -4,14 +4,31 @@
 {% endblock title%}
 
 
+
 {% block content %}
+input[type=submit] {
+    background-color: ##990000;
+    color: white;
+    margin: 2px 2px;
+    cursor: pointer;
+  }
+
+  <figure class="text-center">
+    <blockquote class="blockquote">
+        <p style = 'font-size: 30px;margin-top: 150px;'>
+
     {% if user.is_authenticated %}
     <form method="post">
         {% csrf_token %}
-        <p>Are you sure you want to delete your account?</p>
+        
+          
+            Are you sure you want to delete your account? <br>
         <input type="submit" value="Confirm">
+        
     </form>
     {% else %}
-        <p><a href="#">Login</a></p>
+    <a href="{% url 'login' %}">Log In</a> 
     {% endif %}
+
+        </p></blockquote> </figure>
 {% endblock content %}

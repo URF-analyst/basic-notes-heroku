@@ -3,11 +3,14 @@ from django.template import loader
 from django.http import Http404,HttpResponse  
 from django.core.paginator import Paginator,PageNotAnInteger, EmptyPage
 from .models import Notes,Comment
+from django.contrib.auth.models import User
 from .forms import CommentForm,NewUserForm
 
+from django.views.generic.edit import DeleteView
+from django.urls import reverse_lazy
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.contrib import messages #import messages
+#from django.contrib import messages #import messages
 from django.contrib.auth.models import Group
 from django.views.generic.edit import FormView
 from django_email_verification import send_email
@@ -101,3 +104,7 @@ def sign_up(request):
         #messages.error(request, "Unsuccessful registration. Invalid information.")
     
     return render(request,'registration/sign_up.html',context)
+
+class DeleteUser(DeleteView):
+    model = User
+    success_url = reverse_lazy('registration/sign_up.html')

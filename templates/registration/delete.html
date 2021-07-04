@@ -6,13 +6,14 @@
 
 
 {% block content %}
+<style>
 input[type=submit] {
-    background-color: ##990000;
+    background-color: #db2d2d;
     color: white;
     margin: 2px 2px;
     cursor: pointer;
   }
-
+</style>
   <figure class="text-center">
     <blockquote class="blockquote">
         <p style = 'font-size: 30px;margin-top: 150px;'>
@@ -21,11 +22,13 @@ input[type=submit] {
     <form method="post">
         {% csrf_token %}
         
-          
             Are you sure you want to delete your account? <br>
         <input type="submit" value="Confirm">
         
     </form>
+    <br><br>
+    <a href="{% url 'info' %}">Goto Main Page</a> 
+    
     {% else %}
     <a href="{% url 'login' %}">Log In</a> 
     {% endif %}

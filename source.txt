@@ -42,3 +42,6 @@ https://github.com/un1t/django-resized
 https://devcenter.heroku.com/articles/cloudinary
 https://pypi.org/project/django-cloudinary-storage/
 https://www.section.io/engineering-education/uploading-images-to-cloudinary-from-django-application/
+
+ratings of articles 15july
+https://pypi.org/project/django-ratings/

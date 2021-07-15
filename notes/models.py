@@ -2,6 +2,7 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.contrib.auth.models import User
 from ckeditor.fields import RichTextField
+from djangoratings.fields import RatingField
 
 from cloudinary.models import CloudinaryField
 
@@ -38,7 +39,7 @@ class Notes(models.Model):
     status = models.CharField(max_length=10,
                               choices=STATUS_CHOICES,
                               default='draft')
-    
+    rating = RatingField(range=10) # 10 possible rating values, 1-10
     objects = models.Manager() # default manager.
     published = PublishedManager() # custom manager.
 

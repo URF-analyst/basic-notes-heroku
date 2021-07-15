@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     'django_email_verification',
     'captcha',
     'cloudinary',
+    'djangoratings',
 
 ]
 

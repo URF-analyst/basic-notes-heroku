@@ -45,3 +45,4 @@ https://www.section.io/engineering-education/uploading-images-to-cloudinary-from
 
 ratings of articles 15july
 https://pypi.org/project/django-ratings/
+https://stackoverflow.com/questions/56066077/how-do-i-save-user-ratings-in-django-database
